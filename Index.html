@@ -1,0 +1,434 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#311068" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>MATA JELI – Find 10 Differences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-deep: #1b0c42;
+      --bg-mid: #341677;
+      --bg-bright: #4e22b3;
+      --gold-1: #ffe45e;
+      --gold-2: #ffb703;
+      --gold-shadow: #b86b00;
+      --blue-1: #4cc9f0;
+      --blue-2: #3a86ff;
+      --blue-shadow: #1d4ed8;
+      --purple-1: #b5179e;
+      --purple-2: #7209b7;
+      --purple-shadow: #480ca8;
+      --green-1: #52b788;
+      --green-2: #2d6a4f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #5124b8 0%, #2a1066 55%, #160738 100%);
+      color: #ffffff;
+    }
+
+    .font-display {
+      font-family: 'Nunito', 'Fredoka', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    /* Premium Play Store Glossy 3D Buttons */
+    .btn-game {
+      position: relative;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .btn-game::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 8%;
+      right: 8%;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .btn-game:active:not(:disabled) {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .btn-game:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe96b 0%, #ffb703 65%, #fb8500 100%);
+      color: #3d1d00;
+      box-shadow: 0 6px 0 #b35c00, 0 10px 22px rgba(255, 183, 3, 0.45), inset 0 2px 2px #fff7ae;
+      border: 2px solid #fff099;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #5ce1e6 0%, #2589ff 65%, #1664d9 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(9, 32, 87, 0.65);
+      box-shadow: 0 6px 0 #10439c, 0 10px 20px rgba(37, 137, 255, 0.4), inset 0 2px 2px #aef6ff;
+      border: 2px solid #9beeff;
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #c77dff 0%, #7b2cbf 65%, #5a189a 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(36, 0, 70, 0.7);
+      box-shadow: 0 6px 0 #3c096c, 0 10px 20px rgba(123, 44, 191, 0.42), inset 0 2px 2px #e0aaff;
+      border: 2px solid #d8a7ff;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #7ae582 0%, #2ec4b6 65%, #1b9aaa 100%);
+      color: #062c2b;
+      box-shadow: 0 6px 0 #0f6873, 0 10px 20px rgba(46, 196, 182, 0.4), inset 0 2px 2px #caffbf;
+      border: 2px solid #b5f8d3;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #ff758f 0%, #ff2a5f 65%, #c9184a 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(89, 13, 34, 0.7);
+      box-shadow: 0 5px 0 #800f2f, 0 8px 18px rgba(255, 42, 95, 0.4);
+      border: 2px solid #ffb3c1;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 0 rgba(16, 6, 46, 0.55);
+    }
+
+    /* Glass & Card Surfaces */
+    .panel-card {
+      background: linear-gradient(180deg, rgba(67, 32, 148, 0.92) 0%, rgba(34, 14, 84, 0.96) 100%);
+      border: 2.5px solid rgba(186, 152, 255, 0.45);
+      box-shadow: 0 16px 40px rgba(10, 3, 32, 0.75), inset 0 2px 6px rgba(255, 255, 255, 0.22);
+      border-radius: 28px;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffe45e 0%, #5ce1e6 50%, #c77dff 100%);
+      box-shadow: 0 10px 26px rgba(10, 3, 34, 0.65), 0 0 18px rgba(92, 225, 230, 0.25);
+      overflow: hidden;
+    }
+
+    .puzzle-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1d1145;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 228, 94, 0.6)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(255, 228, 94, 0.95)); }
+    }
+
+    @keyframes timerDanger {
+      0%, 100% { transform: scale(1); background-color: #dc2626; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { transform: scale(1.1); background-color: #ef4444; box-shadow: 0 0 16px 4px rgba(239, 68, 68, 0.9); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popModal {
+      0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+    .animate-timer-danger { animation: timerDanger 0.75s infinite; }
+    .animate-shake { animation: shakeWrong 0.35s ease-in-out; }
+    .animate-pop { animation: popModal 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* Custom Scrollbar for Level Select */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 10px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,228,94,0.45); border-radius: 10px; }
+
+    /* Toggle Switch */
+    .switch-track {
+      width: 56px;
+      height: 30px;
+      border-radius: 999px;
+      background: #2b165e;
+      border: 2px solid rgba(255,255,255,0.25);
+      position: relative;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+    .switch-track.active {
+      background: linear-gradient(90deg, #38b000, #70e000);
+      border-color: #ccff33;
+    }
+    .switch-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .switch-track.active .switch-thumb {
+      transform: translateX(25px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Root App Container (Mobile Portrait Max-Width Centered on Desktop, Fullscreen on Mobile) -->
+  <div id="app" class="relative w-full h-full max-w-[540px] mx-auto flex flex-col overflow-hidden select-none">
+    
+    <!-- Ambient Floating Puzzle Background Shapes -->
+    <div id="bg-decor" class="pointer-events-none absolute inset-0 overflow-hidden z-0 opacity-35">
+      <div class="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-purple-500 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-12 w-52 h-52 rounded-full bg-blue-500 blur-3xl"></div>
+      <div class="absolute bottom-10 left-6 w-44 h-44 rounded-full bg-amber-400 blur-3xl"></div>
+      <!-- Decorative SVG Magnifier & Puzzle Pieces -->
+      <svg class="absolute top-14 right-6 w-12 h-12 text-yellow-300 animate-float" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M26 8a18 18 0 1 0 11.2 32.1l11.3 11.3a4 4 0 0 0 5.7-5.7L42.9 34.4A18 18 0 0 0 26 8zm0 8a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/>
+      </svg>
+      <svg class="absolute bottom-28 left-5 w-14 h-14 text-cyan-300 animate-float" style="animation-delay:1.2s" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M28 10a6 6 0 0 1 12 0v4h10a4 4 0 0 1 4 4v10h-4a6 6 0 0 0 0 12h4v10a4 4 0 0 1-4 4H40v-4a6 6 0 0 0-12 0v4H18a4 4 0 0 1-4-4V40h4a6 6 0 0 0 0-12h-4V18a4 4 0 0 1 4-4h10v-4z"/>
+      </svg>
+      <svg class="absolute top-1/2 left-4 w-9 h-9 text-pink-300 animate-float" style="animation-delay:2.1s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 1. MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="relative z-10 flex-1 flex flex-col justify-between p-4 pb-2 overflow-y-auto">
+      <!-- Top Stats Bar -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <!-- Coins Pill -->
+        <div class="flex items-center gap-2 bg-indigo-950/80 border-2 border-yellow-400/70 rounded-full px-3.5 py-1.5 shadow-lg">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-b from-yellow-300 to-amber-500 border border-yellow-100 flex items-center justify-center text-amber-950 font-black text-xs shadow">Rp</span>
+          <span id="menu-coins" class="font-display text-yellow-300 text-base">0</span>
+        </div>
+
+        <!-- Highest Level & Progress Pill -->
+        <div class="flex items-center gap-2 bg-indigo-950/80 border-2 border-cyan-400/60 rounded-full px-3.5 py-1.5 shadow-lg">
+          <span class="text-cyan-300 text-xs font-extrabold uppercase">Level Tertinggi</span>
+          <span id="menu-highest" class="font-display text-white text-base bg-blue-600 px-2 py-0.2 rounded-full">1/20</span>
+        </div>
+
+        <!-- Settings Quick Icon -->
+        <button onclick="UI.openModal('modal-settings')" aria-label="Pengaturan" class="btn-game btn-glass w-11 h-11 rounded-2xl p-0 flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center Logo & Progress Card -->
+      <div class="flex flex-col items-center my-auto py-2">
+        <!-- Custom Brand Emblem SVG -->
+        <div class="animate-pulse-glow mb-2 flex flex-col items-center">
+          <svg class="w-40 h-32 drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]" viewBox="0 0 240 180">
+            <defs>
+              <linearGradient id="logoBadge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5ce1e6"/>
+                <stop offset="55%" stop-color="#3a86ff"/>
+                <stop offset="100%" stop-color="#7209b7"/>
+              </linearGradient>
+              <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff3b0"/>
+                <stop offset="50%" stop-color="#ffb703"/>
+                <stop offset="100%" stop-color="#fb8500"/>
+              </linearGradient>
+            </defs>
+            <!-- Shield / Puzzle Badge -->
+            <rect x="28" y="18" width="184" height="128" rx="36" fill="url(#logoBadge)" stroke="url(#goldRim)" stroke-width="7"/>
+            <!-- Cute Expressive Eyes inside Badge -->
+            <ellipse cx="92" cy="76" rx="22" ry="26" fill="#ffffff" stroke="#1b0c42" stroke-width="4"/>
+            <circle cx="96" cy="76" r="11" fill="#1b0c42"/>
+            <circle cx="100" cy="71" r="4" fill="#ffffff"/>
+            
+            <ellipse cx="148" cy="76" rx="22" ry="26" fill="#ffffff" stroke="#1b0c42" stroke-width="4"/>
+            <circle cx="144" cy="76" r="11" fill="#1b0c42"/>
+            <circle cx="148" cy="71" r="4" fill="#ffffff"/>
+
+            <!-- Golden Magnifying Glass Rim over Right Eye -->
+            <circle cx="148" cy="76" r="33" fill="rgba(255,255,255,0.16)" stroke="url(#goldRim)" stroke-width="7"/>
+            <rect x="172" y="102" width="14" height="44" rx="7" transform="rotate(-42 172 102)" fill="url(#goldRim)" stroke="#5c2d00" stroke-width="3"/>
+            <!-- Sparkles -->
+            <path d="M52 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffe45e"/>
+            <path d="M188 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe45e"/>
+            <!-- 10 Badge -->
+            <circle cx="52" cy="124" r="20" fill="#ff2a5f" stroke="#ffffff" stroke-width="3"/>
+            <text x="52" y="130" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="900" font-size="18">10</text>
+          </svg>
+
+          <h1 class="font-display text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-b from-white via-yellow-200 to-amber-400 drop-shadow-[0_4px_0_#3b0d75] tracking-tight -mt-2">
+            MATA JELI
+          </h1>
+          <div class="mt-1 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 border border-white/40 shadow-md">
+            <span class="text-xs sm:text-sm font-extrabold tracking-widest text-yellow-200 uppercase">Cari 10 Perbedaan</span>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar Card -->
+        <div class="w-full max-w-xs bg-indigo-950/75 border border-purple-400/40 rounded-2xl p-3 mt-2 shadow-inner">
+          <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+            <span class="text-purple-200">Progress Petualangan</span>
+            <span id="menu-progress-text" class="text-yellow-300">0 / 20 Level (0★)</span>
+          </div>
+          <div class="w-full h-3.5 bg-indigo-950 rounded-full overflow-hidden border border-white/15 p-0.5">
+            <div id="menu-progress-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-yellow-400 transition-all duration-500" style="width: 5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Handed Ergonomic Bottom Action Stack -->
+      <div class="w-full max-w-sm mx-auto flex flex-col gap-3 pb-2">
+        <button onclick="Game.playCurrentLevel()" class="btn-game btn-gold w-full py-4 text-xl sm:text-2xl shadow-xl">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>MAIN SEKARANG</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="UI.showScreen('screen-levels')" class="btn-game btn-blue py-3.5 text-base">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+            <span>LEVEL (20)</span>
+          </button>
+
+          <button onclick="AdManager.openRewardFlow('menu')" class="btn-game btn-purple py-3.5 text-base">
+            <span>🎁</span>
+            <span>REWARD</span>
+          </button>
+        </div>
+
+        <button onclick="UI.openModal('modal-settings')" class="btn-game btn-glass w-full py-2.5 text-sm">
+          <span>⚙️ PENGATURAN & INFO ADMOB</span>
+        </button>
+      </div>
+
+      <!-- Banner Ad Container (Menu) -->
+      <div id="banner-slot-menu" class="w-full mt-1"></div>
+    </section>
+
+    <!-- ==================== 2. LEVEL SELECTION SCREEN ==================== -->
+    <section id="screen-levels" class="hidden relative z-10 flex-1 flex flex-col p-3.5 pb-2 overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <button onclick="UI.showScreen('screen-menu')" class="btn-game btn-blue px-3.5 py-2 text-sm rounded-xl">
+          ← MENU
+        </button>
+        <h2 class="font-display text-xl sm:text-2xl text-yellow-300 drop-shadow">PILIH LEVEL</h2>
+        <div class="flex items-center gap-1.5 bg-indigo-950/85 border border-yellow-400/60 rounded-full px-3 py-1">
+          <span class="text-yellow-400 text-xs font-black">🪙</span>
+          <span id="levels-coins" class="font-display text-yellow-300 text-sm">0</span>
+        </div>
+      </div>
+
+      <!-- 20 Level Grid -->
+      <div id="levels-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto custom-scroll pr-1 pb-2">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Banner Ad Container (Level Selection) -->
+      <div id="banner-slot-levels" class="w-full mt-2"></div>
+    </section>
+
+    <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="hidden relative z-10 flex-1 flex flex-col justify-between p-2.5 sm:p-3 overflow-hidden">
+      <!-- Compact Top HUD -->
+      <div class="flex items-center justify-between gap-1.5 bg-indigo-950/80 backdrop-blur-md border border-white/20 rounded-2xl px-2.5 py-1.5 shadow-lg">
+        <!-- Pause Button -->
+        <button onclick="Game.pause()" aria-label="Jeda" class="btn-game btn-purple w-10 h-10 rounded-xl p-0 shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+        </button>
+
+        <!-- Level Badge & Title -->
+        <div class="flex flex-col items-center min-w-0 flex-1 px-1">
+          <span id="hud-level-num" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 leading-none">LEVEL 1</span>
+          <span id="hud-level-title" class="font-display text-sm sm:text-base text-white truncate max-w-full leading-tight">Rumah dan Taman</span>
+        </div>
+
+        <!-- Timer Pill -->
+        <div id="hud-timer-box" class="flex items-center gap-1 bg-blue-900/90 border-2 border-cyan-300/70 rounded-xl px-2.5 py-1 shrink-0 transition-colors">
+          <span class="text-sm">⏱️</span>
+          <span id="hud-timer" class="font-display text-base sm:text-lg text-white tabular-nums">01:30</span>
+        </div>
+
+        <!-- Coin Counter -->
+        <div class="flex items-center gap-1 bg-amber-950/90 border border-yellow-400/70 rounded-xl px-2.5 py-1 shrink-0">
+          <span class="text-xs">🪙</span>
+          <span id="hud-coins" class="font-display text-sm text-yellow-300 tabular-nums">0</span>
+        </div>
+      </div>
+
+      <!-- Maximized Dual Puzzle Area (NO LABELS A/B!) -->
+      <div id="puzzle-arena" class="flex-1 my-2 flex flex-col sm:flex-row items-center justify-center gap-2 min-h-0 w-full">
+        <!-- Frame 1 -->
+        <div id="frame-0" class="puzzle-frame flex-1 w-full h-full flex items-center justify-center min-h-0">
+          <div class="puzzle-canvas-wrap" id="wrap-0">
+            <canvas id="canvas-0" class="w-full h-full block"></canvas>
+            <canvas id="fx-0" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+          </div>
+     
